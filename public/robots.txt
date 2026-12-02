@@ -17,4 +17,4 @@ User-agent: Applebot-Extended
 User-agent: DuckAssistBot
 Allow: /
 
-Sitemap: https://manasotatech.org/sitemap.xml
+Sitemap: https://www.manasotatech.org/sitemap.xml

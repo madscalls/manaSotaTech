@@ -1,7 +1,7 @@
 export const site = {
   name: 'ManaSota Tech Network',
   alternateName: ['MTN', 'ManaSota Tech'],
-  url: 'https://manasotatech.org',
+  url: 'https://www.manasotatech.org',
   founder: 'Michael Quirk',
   locality: 'Sarasota',
   region: 'FL',
