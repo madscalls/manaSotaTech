@@ -30,6 +30,26 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build
+      - name: Find pages to send to IndexNow
+        id: indexnow
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          : > indexnow-urls.txt
+          for url in $(grep -o '<loc>[^<]*' dist/sitemap.xml | sed 's/<loc>//'); do
+            if [ "$EVENT" != "schedule" ]; then
+              echo "$url" >> indexnow-urls.txt
+              continue
+            fi
+            path="${url#https://www.manasotatech.org}"
+            built=$(sha256sum "dist${path}index.html" | cut -d' ' -f1)
+            live=$(curl -fsS "$url" | sha256sum | cut -d' ' -f1 || true)
+            if [ "$live" != "$built" ]; then
+              echo "$url" >> indexnow-urls.txt
+            fi
+          done
+          cat indexnow-urls.txt
+          echo "count=$(wc -l < indexnow-urls.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
       - name: Upload to GoDaddy
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
@@ -44,3 +64,13 @@ jobs:
             **/.git*/**
             .well-known/**
             cgi-bin/**
+      - name: Notify IndexNow
+        if: steps.indexnow.outputs.count != '0'
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: 5b3fc415c5771ee2c44c1aac34f9a1a8
+        run: |
+          urls=$(jq -R . indexnow-urls.txt | jq -s -c .)
+          body=$(jq -n -c --arg key "$INDEXNOW_KEY" --argjson urls "$urls" '{host:"www.manasotatech.org",key:$key,keyLocation:("https://www.manasotatech.org/"+$key+".txt"),urlList:$urls}')
+          echo "$body"
+          curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$body" -o /dev/null -w 'IndexNow HTTP %{http_code}\n'
