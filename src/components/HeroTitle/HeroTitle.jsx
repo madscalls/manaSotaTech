@@ -293,11 +293,11 @@ export default function HeroTitle() {
 
   return (
     <div ref={wrapRef} className={`hero-title${active ? ' is-active' : ''}`}>
-      <h1 className="hero__title" aria-label="ManaSota Tech Network">
+      <h1 className="hero__title" aria-label="ManaSota Tech Network: Sarasota, Bradenton, Lakewood Ranch">
         <span className="hero-title__line">
           ManaSota
           <MtnIcon className="hero-title__icon" weight={6.5} />
-        </span>
+        </span>{' '}
         <span className="hero-title__line">
           Tech
           <span className="hero__title-tag">
@@ -307,6 +307,9 @@ export default function HeroTitle() {
               </span>
             ))}
           </span>
+        </span>{' '}
+        <span className="hero-title__where">
+          Sarasota · Bradenton · Lakewood Ranch
         </span>
       </h1>
       <div ref={layerRef} className="hero-title__layer" aria-hidden="true" />

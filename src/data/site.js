@@ -49,9 +49,9 @@ export const isReal = (href) => Boolean(href) && !/\[[A-Z-]+\]/.test(href);
 
 export const pages = {
   '/': {
-    title: 'ManaSota Tech Network · Free tech meetups in Sarasota and Bradenton',
+    title: 'ManaSota Tech Network · Free tech meetups in Sarasota, Bradenton and Lakewood Ranch',
     description:
-      'Free monthly meetups, workshops, and peer help for IT, security, developers, data, and design people in Manatee and Sarasota counties, Florida. Built by the people who build.',
+      'Free monthly meetups, workshops, and peer help for IT, security, developers, data, and design people in Sarasota, Bradenton and Lakewood Ranch, Florida. Built by the people who build.',
   },
   '/faq/': {
     title: 'FAQ · ManaSota Tech Network, tech meetups in Sarasota and Manatee',
