@@ -9,7 +9,7 @@ export const site = {
   shareImage: '/og-image.png',
   shareImageAlt: 'ManaSota Tech Network. Free tech meetups in Manatee and Sarasota counties, Florida.',
   summary:
-    'ManaSota Tech Network is a free, volunteer-run community for people doing hands-on tech work in Manatee and Sarasota counties, Florida: IT and help desk, systems and networking, cybersecurity, software development, product, data, and design. It runs monthly meetups with short talks and demos, hands-on workshops, and peer help, with venues rotating from Bradenton and Lakewood Ranch to Sarasota, Venice, and North Port.',
+    'ManaSota Tech Network is a free, volunteer-run community for people doing hands-on tech work in Manatee and Sarasota counties, Florida: IT and help desk, systems and networking, cybersecurity, software development, product, data, and design. It runs monthly meetups with short talks and demos, hands-on workshops, and peer help, with venues in Sarasota, Bradenton and Lakewood Ranch.',
   topics: ['AI', 'Python', 'JavaScript', 'React', 'AWS', 'Cloud', 'DevOps', 'Linux', 'Databases and SQL', 'APIs', 'Cybersecurity', 'Infrastructure', 'Tech careers'],
   email: 'hello@manasotatech.org',
   repository: 'https://github.com/madscalls/manaSotaTech',

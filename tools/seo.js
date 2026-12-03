@@ -177,7 +177,7 @@ function llms() {
 
 > ${site.summary}
 
-- Area: ${site.counties.join(' and ')}, Florida (Sarasota, Bradenton, Lakewood Ranch, Palmetto, Venice, North Port, and nearby)
+- Area: ${site.counties.join(' and ')}, Florida (Sarasota, Bradenton and Lakewood Ranch)
 - Cost: free to attend
 - Who it is for: IT and help desk, systems and networking, cybersecurity, software development, product and project management, data and analytics, UX and design, students and career changers
 - Topics: ${site.topics.join(', ')}
